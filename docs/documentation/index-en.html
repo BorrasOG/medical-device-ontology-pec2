@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>European Medical Device Risk and Incident Ontology</title>
+  <style>
+    body { font-family: Arial, Helvetica, sans-serif; line-height: 1.55; margin: 0; color: #222; background: #f6f7fb; }
+    header { background: #1f3a5f; color: white; padding: 32px 48px; }
+    main { max-width: 1100px; margin: 24px auto; background: white; padding: 32px 42px; border-radius: 10px; box-shadow: 0 2px 12px rgba(0,0,0,.08); }
+    h1 { margin: 0 0 8px 0; font-size: 30px; }
+    h2 { border-bottom: 2px solid #e6e8ef; padding-bottom: 6px; margin-top: 30px; color: #1f3a5f; }
+    h3 { margin-top: 22px; color: #2d4f7c; }
+    code { background: #eef1f7; padding: 2px 5px; border-radius: 4px; }
+    table { border-collapse: collapse; width: 100%; margin: 12px 0 22px 0; font-size: 14px; }
+    th, td { border: 1px solid #d9dde8; padding: 8px 10px; vertical-align: top; }
+    th { background: #eef3fb; text-align: left; }
+    .meta { background: #eef3fb; padding: 12px 16px; border-radius: 8px; }
+    .note { background: #fff8df; border-left: 5px solid #d8a400; padding: 12px 14px; margin: 18px 0; }
+    a { color: #1f5fa8; }
+  </style>
+</head>
+<body>
+<header>
+  <h1>European Medical Device Risk and Incident Ontology</h1>
+  <p>Documentation for the PEC2 ontology about medical devices, manufacturers, risks, incidents and field safety corrective actions.</p>
+</header>
+<main>
+  <section class="meta">
+    <strong>Ontology file:</strong> <code>medical_device_ontology_PEC2.owl</code><br>
+    <strong>Alternative serialization:</strong> <code>medical_device_ontology_PEC2.ttl</code><br>
+    <strong>Domain:</strong> MDR / IVDR medical devices and in vitro diagnostic devices<br>
+    <strong>Author:</strong> Marc Borràs
+  </section>
+
+  <h2>1. Description</h2>
+  <p>
+    This ontology models a European catalogue of high-risk medical devices and in vitro diagnostic devices.
+    It represents the main entities involved in the regulatory context: devices, manufacturers, risk classes,
+    identified risks, reported incidents and field safety corrective actions (FSCA).
+  </p>
+  <p>
+    The objective is to organize the information semantically, allowing the relationships between devices,
+    manufacturers, risks, incidents and corrective actions to be represented in a structured and reusable way.
+  </p>
+
+  <h2>2. Main classes</h2>
+  <table>
+    <tr><th>Class</th><th>Description</th></tr>
+    <tr><td>MedicalDeviceEntity</td><td>Root class used to organize the ontology resources.</td></tr>
+    <tr><td>Device</td><td>Represents a medical device or in vitro diagnostic device.</td></tr>
+    <tr><td>MedicalDevice</td><td>Subclass for general medical devices.</td></tr>
+    <tr><td>InVitroDiagnosticDevice</td><td>Subclass for diagnostic devices regulated under IVDR.</td></tr>
+    <tr><td>HighRiskDevice</td><td>Subclass for devices classified as high-risk.</td></tr>
+    <tr><td>ImplantableDevice</td><td>Subclass for implantable devices.</td></tr>
+    <tr><td>ActiveDevice</td><td>Subclass for active devices.</td></tr>
+    <tr><td>ActiveImplant</td><td>Subclass combining active and implantable characteristics.</td></tr>
+    <tr><td>Manufacturer</td><td>Represents a manufacturer registered in EUDAMED.</td></tr>
+    <tr><td>Risk</td><td>Represents an identified risk associated with a device or device type.</td></tr>
+    <tr><td>Incident</td><td>Represents a notified incident involving a device.</td></tr>
+    <tr><td>SeriousIncident</td><td>Subclass for incidents with serious impact.</td></tr>
+    <tr><td>CorrectiveActionTaken</td><td>Subclass used when an incident has an associated corrective action.</td></tr>
+    <tr><td>FieldSafetyCorrectiveAction</td><td>Represents a field safety corrective action linked to an incident.</td></tr>
+    <tr><td>RiskClass</td><td>Represents MDR/IVDR risk classes.</td></tr>
+    <tr><td>DeviceType</td><td>Represents the type of device.</td></tr>
+    <tr><td>RegulatoryFramework</td><td>Represents the regulatory framework, such as MDR or IVDR.</td></tr>
+    <tr><td>Country</td><td>Represents a country related to manufacturers, reports or corrective actions.</td></tr>
+    <tr><td>SeverityLevel</td><td>Represents the severity level of a risk.</td></tr>
+    <tr><td>ProbabilityLevel</td><td>Represents the probability level of a risk.</td></tr>
+    <tr><td>RiskCategory</td><td>Represents categories used to group risks.</td></tr>
+    <tr><td>RiskType</td><td>Represents specific types of risk.</td></tr>
+    <tr><td>IncidentType</td><td>Represents incident types.</td></tr>
+    <tr><td>ActionType</td><td>Represents types of corrective actions.</td></tr>
+    <tr><td>ActionStatus</td><td>Represents the status of corrective actions.</td></tr>
+    <tr><td>Patient</td><td>Represents patient-related information associated with an incident.</td></tr>
+    <tr><td>CompetentAuthority</td><td>Represents a regulatory competent authority.</td></tr>
+    <tr><td>CriticalRisk</td><td>Subclass for critical risks.</td></tr>
+  </table>
+
+  <h2>3. Object properties</h2>
+  <table>
+    <tr><th>Property</th><th>Domain</th><th>Range</th><th>Description</th></tr>
+    <tr><td>hasManufacturer</td><td>Device</td><td>Manufacturer</td><td>Relates a device to its manufacturer.</td></tr>
+    <tr><td>hasRiskClass</td><td>Device</td><td>RiskClass</td><td>Relates a device to its regulatory risk class.</td></tr>
+    <tr><td>hasDeviceType</td><td>Device</td><td>DeviceType</td><td>Relates a device to its device type.</td></tr>
+    <tr><td>regulatedByFramework</td><td>Device</td><td>RegulatoryFramework</td><td>Relates a device to MDR or IVDR.</td></tr>
+    <tr><td>involvesDevice</td><td>Incident</td><td>Device</td><td>Relates an incident to the device involved.</td></tr>
+    <tr><td>hasAssociatedRisk</td><td>Incident</td><td>Risk</td><td>Relates an incident to the associated risk.</td></tr>
+    <tr><td>correctsIncident</td><td>FieldSafetyCorrectiveAction</td><td>Incident</td><td>Relates an FSCA to the incident it addresses.</td></tr>
+    <tr><td>hasFSCA</td><td>Incident</td><td>FieldSafetyCorrectiveAction</td><td>Relates an incident to its corrective action.</td></tr>
+    <tr><td>locatedInCountry</td><td>Manufacturer</td><td>Country</td><td>Relates a manufacturer to its country.</td></tr>
+    <tr><td>reportedInCountry</td><td>Incident</td><td>Country</td><td>Relates an incident to the country where it was reported.</td></tr>
+    <tr><td>hasSeverity</td><td>Risk</td><td>SeverityLevel</td><td>Relates a risk to its severity level.</td></tr>
+    <tr><td>hasProbabilityLevel</td><td>Risk</td><td>ProbabilityLevel</td><td>Relates a risk to its probability level.</td></tr>
+    <tr><td>hasRiskCategory</td><td>Risk</td><td>RiskCategory</td><td>Relates a risk to its category.</td></tr>
+    <tr><td>hasRiskType</td><td>Risk</td><td>RiskType</td><td>Relates a risk to its risk type.</td></tr>
+    <tr><td>affectsDeviceType</td><td>Risk</td><td>DeviceType</td><td>Relates a risk to the affected device type.</td></tr>
+    <tr><td>hasActionType</td><td>FieldSafetyCorrectiveAction</td><td>ActionType</td><td>Relates a corrective action to its action type.</td></tr>
+    <tr><td>hasActionStatus</td><td>FieldSafetyCorrectiveAction</td><td>ActionStatus</td><td>Relates a corrective action to its status.</td></tr>
+  </table>
+
+  <h2>4. Data properties</h2>
+  <table>
+    <tr><th>Property</th><th>Domain</th><th>Range</th><th>Description</th></tr>
+    <tr><td>deviceIdentifier</td><td>Device</td><td>xsd:string</td><td>Identifier of the device.</td></tr>
+    <tr><td>deviceName</td><td>Device</td><td>xsd:string</td><td>Name of the device.</td></tr>
+    <tr><td>hasUDIDI</td><td>Device</td><td>xsd:string</td><td>UDI-DI identifier.</td></tr>
+    <tr><td>intendedPurpose</td><td>Device</td><td>xsd:string</td><td>Intended purpose of the device.</td></tr>
+    <tr><td>isIVD</td><td>Device</td><td>xsd:boolean</td><td>Indicates whether the device is IVD.</td></tr>
+    <tr><td>isImplantable</td><td>Device</td><td>xsd:boolean</td><td>Indicates whether the device is implantable.</td></tr>
+    <tr><td>isActive</td><td>Device</td><td>xsd:boolean</td><td>Indicates whether the device is active.</td></tr>
+    <tr><td>isReusable</td><td>Device</td><td>xsd:boolean</td><td>Indicates whether the device is reusable.</td></tr>
+    <tr><td>manufacturerIdentifier</td><td>Manufacturer</td><td>xsd:string</td><td>Identifier of the manufacturer.</td></tr>
+    <tr><td>manufacturerName</td><td>Manufacturer</td><td>xsd:string</td><td>Name of the manufacturer.</td></tr>
+    <tr><td>authorizationNumber</td><td>Manufacturer</td><td>xsd:string</td><td>Authorization number.</td></tr>
+    <tr><td>contactEmail</td><td>Manufacturer</td><td>xsd:string</td><td>Contact email.</td></tr>
+    <tr><td>eudamedSRN</td><td>Manufacturer</td><td>xsd:string</td><td>EUDAMED SRN number.</td></tr>
+    <tr><td>riskIdentifier</td><td>Risk</td><td>xsd:string</td><td>Identifier of the risk.</td></tr>
+    <tr><td>imdrfCode</td><td>Risk</td><td>xsd:string</td><td>IMDRF risk code.</td></tr>
+    <tr><td>riskName</td><td>Risk</td><td>xsd:string</td><td>Name of the risk.</td></tr>
+    <tr><td>riskDescription</td><td>Risk</td><td>xsd:string</td><td>Description of the risk.</td></tr>
+    <tr><td>incidentIdentifier</td><td>Incident</td><td>xsd:string</td><td>Identifier of the incident.</td></tr>
+    <tr><td>reportDate</td><td>Incident</td><td>xsd:date</td><td>Date when the incident was reported.</td></tr>
+    <tr><td>detectionDate</td><td>Incident</td><td>xsd:date</td><td>Date when the incident was detected.</td></tr>
+    <tr><td>eventDate</td><td>Incident</td><td>xsd:date</td><td>Date of the event.</td></tr>
+    <tr><td>patientAge</td><td>Incident</td><td>xsd:integer</td><td>Age of the affected patient.</td></tr>
+    <tr><td>patientSex</td><td>Incident</td><td>xsd:string</td><td>Sex of the affected patient.</td></tr>
+    <tr><td>correctiveActionTaken</td><td>Incident</td><td>xsd:boolean</td><td>Indicates whether corrective action was taken.</td></tr>
+    <tr><td>fscaIdentifier</td><td>FieldSafetyCorrectiveAction</td><td>xsd:string</td><td>Identifier of the FSCA.</td></tr>
+    <tr><td>actionDate</td><td>FieldSafetyCorrectiveAction</td><td>xsd:date</td><td>Date of the corrective action.</td></tr>
+    <tr><td>closureDate</td><td>FieldSafetyCorrectiveAction</td><td>xsd:date</td><td>Closure date of the corrective action.</td></tr>
+    <tr><td>numberOfDevicesAffected</td><td>FieldSafetyCorrectiveAction</td><td>xsd:integer</td><td>Number of affected devices.</td></tr>
+  </table>
+
+  <h2>5. Restrictions</h2>
+  <ul>
+    <li><code>Device SubClassOf hasManufacturer min 1 Manufacturer</code></li>
+    <li><code>Incident SubClassOf involvesDevice min 1 Device</code></li>
+    <li><code>FieldSafetyCorrectiveAction SubClassOf correctsIncident min 1 Incident</code></li>
+  </ul>
+
+  <h2>6. External links</h2>
+  <p>
+    The ontology includes external references using <code>owl:sameAs</code> or equivalent annotations to connect
+    selected classes or instances with external RDF resources, such as DBpedia concepts for Medical device,
+    European Union and Country.
+  </p>
+
+  <h2>7. Files</h2>
+  <ul>
+    <li><a href="../../medical_device_ontology_PEC2.owl">medical_device_ontology_PEC2.owl</a></li>
+    <li><a href="../../medical_device_ontology_PEC2.ttl">medical_device_ontology_PEC2.ttl</a></li>
+  </ul>
+
+  <div class="note">
+    This HTML page is intended as the public documentation page for the PEC2 ontology publication through GitHub Pages.
+  </div>
+</main>
+</body>
+</html>
